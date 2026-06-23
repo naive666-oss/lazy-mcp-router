@@ -1,0 +1,48 @@
+schema_version = "lazy_mcp_router_profile_manager_policy.v1"
+
+[profiles.default]
+mode = "managed"
+target_servers = ["lazy-mcp-router"]
+reason = "default stays router-only; browser/session MCP stays in dedicated profiles"
+
+[profiles."lazy-router-shadow"]
+mode = "managed"
+target_servers = ["lazy-mcp-router"]
+reason = "shadow profile stays router-only"
+
+[profiles.repo-ops]
+mode = "managed"
+target_servers = ["github", "lazy-mcp-router"]
+reason = "github stays direct; git-mcp is served through router"
+
+[profiles.code-intel]
+mode = "managed"
+target_servers = ["serena", "lazy-mcp-router"]
+reason = "serena stays direct; git-mcp is served through router"
+
+[profiles.coingecko-ui]
+mode = "managed"
+target_servers = ["coingecko-ui-ops", "lazy-mcp-router"]
+reason = "profile-specific ops stay direct; git-mcp is served through router"
+
+[profiles.browser]
+mode = "managed"
+target_servers = ["chrome-devtools", "playwright", "lazy-mcp-router"]
+keep_direct = ["chrome-devtools", "playwright"]
+reason = "browser/session tools stay direct; git-mcp can be replaced by router"
+
+[profiles.browseros]
+mode = "observed_only"
+reason = "BrowserOS is host/session-heavy; keep it out of default and use dedicated profile only"
+
+[profiles.crypto-intel]
+mode = "observed_only"
+reason = "secret-heavy or high-risk profile; do not dry-run apply"
+
+[profiles.knowledge]
+mode = "observed_only"
+reason = "secret-heavy knowledge profile; do not dry-run apply"
+
+[profiles.x-live]
+mode = "observed_only"
+reason = "session-heavy X profile; do not dry-run apply"

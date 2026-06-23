@@ -1,0 +1,86 @@
+[router]
+adapter_allowlist = ["direct_stdio", "mcp_remote"]
+allowed_remote_hosts = ["gitmcp.io"]
+
+[router.receipts]
+enabled = true
+path = "state/receipts/router-receipts.jsonl"
+memory_limit = 200
+max_disk_receipts = 5000
+max_file_bytes = 10485760
+file_mode = "600"
+
+[router.allowed_remote_paths]
+"gitmcp.io" = ["/docs"]
+
+[router.backends."default::agentmemory"]
+enabled = true
+runtime_enabled = true
+runtime_fingerprint = "sha256:37108305f8cccb0f9df97277cbc5bda70b2e95a1948160b703528de1ce26119b"
+allowed_tools = ["memory_audit", "memory_recall", "memory_sessions", "memory_smart_search"]
+tool_risks = { "memory_audit" = "read", "memory_recall" = "read", "memory_sessions" = "read", "memory_smart_search" = "read" }
+required_env = ["AGENTMEMORY_TOOLS", "AGENTMEMORY_URL"]
+env_allowlist = ["AGENTMEMORY_TOOLS", "AGENTMEMORY_URL"]
+allow_unknown_tools = false
+allow_write_tools = false
+command_allowlist = ["npx"]
+argv_allowlist = [["npx", "-y", "@agentmemory/mcp@latest"]]
+arg_deny_patterns = ["(?i)(token|secret|password|api[_-]?key)=?"]
+startup_timeout_s = 90
+call_timeout_s = 30
+idle_ttl_s = 5
+# activation_trust_tier = "T5_RUNTIME_APPROVED"
+
+[router.backends."public-intel::open-threads"]
+enabled = true
+runtime_enabled = true
+runtime_fingerprint = "sha256:33ad449667624f56b68130d24192696f0aaf94fe9aceb3195544c2ecd1a43bf8"
+allowed_tools = ["add_threads_watch", "delete_threads_watch", "export_threads_dataset", "get_threads_post", "get_threads_profile", "get_threads_user_posts", "get_threads_watch", "query_threads_index", "run_threads_watch_once", "search_threads"]
+tool_risks = { "add_threads_watch" = "read", "delete_threads_watch" = "read", "export_threads_dataset" = "read", "get_threads_post" = "read", "get_threads_profile" = "read", "get_threads_user_posts" = "read", "get_threads_watch" = "read", "query_threads_index" = "read", "run_threads_watch_once" = "read", "search_threads" = "read" }
+required_env = []
+env_allowlist = []
+allow_unknown_tools = false
+allow_write_tools = false
+command_allowlist = ["/home/crazy/tools/threads-crawler/run_open_threads_mcp.sh"]
+argv_allowlist = [["/home/crazy/tools/threads-crawler/run_open_threads_mcp.sh"]]
+arg_deny_patterns = ["(?i)(token|secret|password|api[_-]?key)=?"]
+startup_timeout_s = 90
+call_timeout_s = 120
+idle_ttl_s = 30
+# activation_trust_tier = "T5_RUNTIME_APPROVED"
+
+[router.backends."repo-ops::git-mcp"]
+enabled = true
+runtime_enabled = true
+runtime_fingerprint = "sha256:3cddfc78d53703117497f96f11ed29d25a387b5e5834f6163bd5d2d75caf0218"
+allowed_tools = ["fetch_generic_url_content"]
+tool_risks = { "fetch_generic_url_content" = "read" }
+required_env = []
+env_allowlist = []
+allow_unknown_tools = false
+allow_write_tools = false
+command_allowlist = []
+argv_allowlist = []
+arg_deny_patterns = ["(?i)(token|secret|password|api[_-]?key)=?"]
+startup_timeout_s = 45
+call_timeout_s = 45
+idle_ttl_s = 60
+# activation_trust_tier = "T5_RUNTIME_APPROVED"
+
+[router.backends."synthetic::canary"]
+enabled = true
+runtime_enabled = true
+runtime_fingerprint = "sha256:d341a42c0fd09656e81e4b5b9e1bd4731d7fed4b704d8a6ccfacb180bfae7264"
+allowed_tools = ["echo"]
+tool_risks = { "echo" = "read" }
+required_env = []
+env_allowlist = []
+allow_unknown_tools = false
+allow_write_tools = false
+command_allowlist = ["/home/crazy/lazy-mcp-router/.venv/bin/python"]
+argv_allowlist = [["/home/crazy/lazy-mcp-router/.venv/bin/python", "/home/crazy/lazy-mcp-router/tests/fixtures/fake_mcp_server.py", "--scenario", "normal"]]
+arg_deny_patterns = ["(?i)(token|secret|password|api[_-]?key)=?"]
+startup_timeout_s = 3
+call_timeout_s = 3
+idle_ttl_s = 5
+# activation_trust_tier = "T5_RUNTIME_APPROVED"

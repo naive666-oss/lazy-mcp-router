@@ -1,0 +1,69 @@
+[activation]
+name = "step10.11-real-backend-dual-canary"
+
+[[backends]]
+profile = "synthetic"
+server = "canary"
+kind = "synthetic"
+command = "/home/crazy/lazy-mcp-router/.venv/bin/python"
+args = ["/home/crazy/lazy-mcp-router/tests/fixtures/fake_mcp_server.py", "--scenario", "normal"]
+allowed_tools = ["echo"]
+tool_risks = { echo = "read" }
+
+[[backends]]
+profile = "repo-ops"
+server = "git-mcp"
+kind = "remote"
+url = "https://gitmcp.io/docs"
+allowed_tools = ["fetch_generic_url_content"]
+tool_risks = { fetch_generic_url_content = "read" }
+
+[[backends]]
+profile = "default"
+server = "agentmemory"
+kind = "local"
+command = "npx"
+args = ["-y", "@agentmemory/mcp@latest"]
+env_keys = ["AGENTMEMORY_TOOLS", "AGENTMEMORY_URL"]
+required_env = ["AGENTMEMORY_TOOLS", "AGENTMEMORY_URL"]
+env_allowlist = ["AGENTMEMORY_TOOLS", "AGENTMEMORY_URL"]
+allowed_tools = ["memory_audit", "memory_recall", "memory_sessions", "memory_smart_search"]
+tool_risks = { memory_audit = "read", memory_recall = "read", memory_sessions = "read", memory_smart_search = "read" }
+allow_unknown_tools = false
+allow_write_tools = false
+startup_timeout_s = 90
+call_timeout_s = 30
+idle_ttl_s = 5
+
+[[backends]]
+profile = "public-intel"
+server = "open-threads"
+kind = "local"
+command = "/home/crazy/tools/threads-crawler/run_open_threads_mcp.sh"
+args = []
+allowed_tools = [
+  "search_threads",
+  "get_threads_profile",
+  "get_threads_user_posts",
+  "get_threads_post",
+  "add_threads_watch",
+  "get_threads_watch",
+  "delete_threads_watch",
+  "run_threads_watch_once",
+  "query_threads_index",
+  "export_threads_dataset",
+]
+tool_risks = { search_threads = "read", get_threads_profile = "read", get_threads_user_posts = "read", get_threads_post = "read", add_threads_watch = "read", get_threads_watch = "read", delete_threads_watch = "read", run_threads_watch_once = "read", query_threads_index = "read", export_threads_dataset = "read" }
+required_env = []
+env_allowlist = []
+allow_unknown_tools = false
+allow_write_tools = false
+startup_timeout_s = 90
+call_timeout_s = 120
+idle_ttl_s = 30
+
+[real_canary]
+profile = "repo-ops"
+server = "git-mcp"
+tool_query = "fetch generic"
+arguments = { url = "https://gitmcp.io/docs" }

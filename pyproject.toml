@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lazy-mcp-router"
+version = "0.1.0"
+description = "Local lazy MCP router phase 1 safety prototype."
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+lazy-mcp-router = "lazy_mcp_router.cli:main"
+lazy-mcp-router-http = "lazy_mcp_router.http_cli:main"
+lazy-mcp-router-mcp = "lazy_mcp_router.mcp_server:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "ruff>=0.11",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+  "integration: live smoke tests that require external services",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lazy_mcp_router"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

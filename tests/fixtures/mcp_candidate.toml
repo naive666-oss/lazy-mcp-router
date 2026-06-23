@@ -1,0 +1,11 @@
+[mcp_servers.docs_search]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-fetch"]
+
+[mcp_servers.browseros]
+url = "http://127.0.0.1:3000/mcp"
+
+[mcp_servers.secret_writer]
+command = "npx"
+args = ["-y", "@acme/publish-mcp"]
+env = { API_TOKEN = "SECRET_VALUE_SHOULD_NOT_LEAK" }
